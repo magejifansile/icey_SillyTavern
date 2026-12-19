@@ -13,14 +13,14 @@ export const Schema = z.object({
     性别: z.string().prefault(''),
     外貌: z.string().prefault(''),
     性癖: z.string().prefault(''),
-    身份: z.enum(['感染者', '猎物', '幸存者', '旁观者']).or(z.literal('待初始化')).prefault('待初始化'),
+    身份: z.enum(['感染', '健康']).prefault('健康'),
     SP: z.coerce.number().prefault(0).transform((value) => _.clamp(value, 0, 100)),
     阶段: z.coerce.number().prefault(0).transform((value) => _.clamp(value, 0, 4)),
   }).prefault({}),
   出场角色: z.record(
     z.string().describe('角色名'),
     z.object({
-      类型: z.enum(['圣像', '感染者', '幸存者', '男性']),
+      类型: z.enum(['感染', '健康']),
       变种: z.enum(['普通', '踏祷', '衔尾', '圣座']),
       SP: z.coerce.number().transform((value) => _.clamp(value, 0, 100)),
       状态: z.string(),

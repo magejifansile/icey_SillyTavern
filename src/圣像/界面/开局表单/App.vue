@@ -80,6 +80,18 @@
           {{ g }}
         </button>
       </div>
+      <div class="segmented">
+        <button
+          v-for="s in 感染状态选项"
+          :key="s"
+          type="button"
+          class="seg-btn"
+          :class="{ active: form.感染状态 === s }"
+          @click="form.感染状态 = s"
+        >
+          {{ s }}
+        </button>
+      </div>
       <input v-model="form.外貌" class="input" placeholder="外貌" />
       <input v-model="form.性癖" class="input" placeholder="性癖" />
     </div>
@@ -111,6 +123,7 @@ const 沦陷选项 = [
   { value: 4, label: '圣域扩张' },
 ];
 const 性别选项 = ['男', '女', '其他'];
+const 感染状态选项 = ['感染', '健康'];
 
 const form = reactive({
   模式: '主角视角',
@@ -121,6 +134,7 @@ const form = reactive({
   沦陷: 1,
   姓名: '',
   性别: '女',
+  感染状态: '健康',
   外貌: '',
   性癖: '',
   群像视角: '',
@@ -148,13 +162,14 @@ function onSubmit() {
   store.data.主角.外貌 = form.外貌;
   store.data.主角.性癖 = form.性癖;
   store.data.世界.群像视角 = form.模式 === '群像小说' ? form.群像视角 : '';
-  store.data.主角.身份 = form.模式 === '群像小说' ? '旁观者' : '待初始化';
+  store.data.主角.身份 = form.感染状态;
+  store.data.主角.SP = form.感染状态 === '感染' ? 1 : 0;
+  store.data.主角.阶段 = 0;
 
   const 等级名 = 沦陷选项.find(l => l.value === form.沦陷)?.label ?? '';
   const 视角行 = form.模式 === '群像小说' ? `\n群像视角：${form.群像视角}` : '';
-  const 身份行 = form.模式 === '群像小说' ? '' : '\n主角身份待定，请在开场中自然引导玩家确定';
 
-  const desc = `[自定义开场设定]\n模式：${form.模式}\n开场剧情：${剧情()}\n开场地点：${地点()}\n区域沦陷程度：${form.沦陷}（${等级名}）\n主角：${form.姓名 || '未命名'}，${form.性别}，外貌：${form.外貌 || '未填写'}，性癖：${form.性癖 || '未填写'}${视角行}${身份行}\n请据此展开开场。`;
+  const desc = `[自定义开场设定]\n模式：${form.模式}\n开场剧情：${剧情()}\n开场地点：${地点()}\n区域沦陷程度：${form.沦陷}（${等级名}）\n主角：${form.姓名 || '未命名'}，${form.性别}，感染状态：${form.感染状态}，外貌：${form.外貌 || '未填写'}，性癖：${form.性癖 || '未填写'}${视角行}\n请据此展开开场。`;
 
   submitted.value = true;
 
