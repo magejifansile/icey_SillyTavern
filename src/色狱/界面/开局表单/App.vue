@@ -42,8 +42,6 @@
 </template>
 
 <script setup lang="ts">
-import { createChatMessages } from '@types/function/chat_message';
-import { triggerSlash } from '@types/function/slash';
 import { useDataStore } from '../store';
 
 const store = useDataStore();
