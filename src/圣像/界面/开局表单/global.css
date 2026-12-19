@@ -1,0 +1,16 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --c-primary: #c86dd7;
+  --c-accent: #e35d8a;
+  --c-surface: #1e1626;
+  --c-surface-2: #2a1f34;
+  --c-text: #e8d5f0;
+  --c-text-muted: #8a7893;
+  --c-border: #4a3b52;
+  --font-body: 'Microsoft YaHei', -apple-system, 'Segoe UI', sans-serif;
+}

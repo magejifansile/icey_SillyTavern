@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "default": {},
+  "type": "object",
+  "properties": {
+    "世界": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "叙事模式": {
+          "default": "主角视角",
+          "type": "string",
+          "enum": [
+            "主角视角",
+            "群像小说"
+          ]
+        },
+        "开场剧情": {
+          "default": "",
+          "type": "string"
+        },
+        "群像视角": {
+          "default": "",
+          "type": "string"
+        },
+        "沦陷等级": {
+          "default": 0,
+          "type": "number"
+        },
+        "当前区域": {
+          "default": "",
+          "type": "string"
+        },
+        "当前场景": {
+          "default": "",
+          "type": "string"
+        },
+        "当前时段": {
+          "default": "",
+          "type": "string"
+        }
+      }
+    },
+    "主角": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "姓名": {
+          "default": "",
+          "type": "string"
+        },
+        "性别": {
+          "default": "",
+          "type": "string"
+        },
+        "外貌": {
+          "default": "",
+          "type": "string"
+        },
+        "性癖": {
+          "default": "",
+          "type": "string"
+        },
+        "身份": {
+          "default": "待初始化",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "感染者",
+                "猎物",
+                "幸存者",
+                "旁观者"
+              ]
+            },
+            {
+              "type": "string",
+              "const": "待初始化"
+            }
+          ]
+        },
+        "SP": {
+          "default": 0,
+          "type": "number"
+        },
+        "阶段": {
+          "default": 0,
+          "type": "number"
+        }
+      }
+    },
+    "出场角色": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "description": "角色名"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "类型": {
+            "type": "string",
+            "enum": [
+              "圣像",
+              "感染者",
+              "幸存者",
+              "男性"
+            ]
+          },
+          "变种": {
+            "type": "string",
+            "enum": [
+              "普通",
+              "踏祷",
+              "衔尾",
+              "圣座"
+            ]
+          },
+          "SP": {
+            "type": "number"
+          },
+          "状态": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "类型",
+          "变种",
+          "SP",
+          "状态"
+        ]
+      }
+    }
+  }
+}
