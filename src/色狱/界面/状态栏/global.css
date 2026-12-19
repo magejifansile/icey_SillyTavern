@@ -1,0 +1,19 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --c-primary: #7b3fa0;
+  --c-primary-soft: #a86fd0;
+  --c-background: #17141d;
+  --c-surface: #241f2e;
+  --c-surface-raised: #2f2838;
+  --c-border: #443a55;
+  --c-text: #e6dcf0;
+  --c-text-muted: #9a8aad;
+  --c-accent-gold: #d4a017;
+  --c-accent-blood: #b3404a;
+  --font-body: 'Sarasa UI SC', 'Microsoft YaHei', sans-serif;
+}

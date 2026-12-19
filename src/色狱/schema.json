@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "主角": {
+      "type": "object",
+      "properties": {
+        "身份": {
+          "type": "string",
+          "enum": [
+            "战士",
+            "普通灵魂"
+          ]
+        },
+        "身份属性": {
+          "type": "object",
+          "properties": {
+            "姓名": {
+              "type": "string"
+            },
+            "外貌": {
+              "type": "string"
+            },
+            "技能": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "姓名",
+            "外貌",
+            "技能"
+          ]
+        },
+        "性癖": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "性癖"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "负面状态": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "状态"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "身份",
+        "身份属性",
+        "性癖",
+        "负面状态"
+      ]
+    },
+    "世界": {
+      "type": "object",
+      "properties": {
+        "当前层级": {
+          "type": "string",
+          "enum": [
+            "色狱外围",
+            "肉壁通道",
+            "底层大厅",
+            "乳汁回廊",
+            "束缚画廊",
+            "足艺之间",
+            "口欲之间",
+            "骑乘之间",
+            "放荡诱惑之厅",
+            "镜华宫",
+            "梦淫回廊",
+            "魅魔空域",
+            "顶层行宫",
+            "淫狱",
+            "凡间"
+          ]
+        }
+      },
+      "required": [
+        "当前层级"
+      ]
+    }
+  },
+  "required": [
+    "主角",
+    "世界"
+  ]
+}
