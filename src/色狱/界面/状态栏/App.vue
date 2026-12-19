@@ -26,11 +26,8 @@
         <div class="attr">
           <span class="label">姓名</span><span class="value">{{ store.data.主角.身份属性.姓名 }}</span>
         </div>
-        <div class="attr">
-          <span class="label">外貌</span><span class="value">{{ store.data.主角.身份属性.外貌 }}</span>
-        </div>
-        <div class="attr">
-          <span class="label">技能</span><span class="value">{{ store.data.主角.身份属性.技能 }}</span>
+        <div class="attr desc-block">
+          <span class="label">描述</span><span class="value">{{ store.data.主角.身份属性.描述 }}</span>
         </div>
       </section>
 
@@ -164,6 +161,16 @@ const 性癖数 = computed(() => _.size(store.data.主角.性癖));
 
 .attr .value {
   color: var(--c-text);
+}
+
+.desc-block {
+  align-items: flex-start;
+}
+
+.desc-block .value {
+  word-break: break-word;
+  white-space: pre-wrap;
+  line-height: 1.5;
 }
 
 .kv {

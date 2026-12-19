@@ -1,7 +1,7 @@
 <template>
   <div class="opening-form">
     <h2 class="title">踏入色狱</h2>
-    <p class="sub">选择你的身份，写下你的过去</p>
+    <p class="sub">选择你的身份，写下你的角色</p>
 
     <div class="field">
       <label>身份</label>
@@ -22,16 +22,17 @@
     </div>
 
     <div class="field">
-      <label>姓名</label>
-      <input v-model="form.姓名" placeholder="你的名字" />
+      <label>姓名（可选）</label>
+      <input v-model="form.姓名" placeholder="留空则随机" />
     </div>
+
     <div class="field">
-      <label>外貌</label>
-      <input v-model="form.外貌" placeholder="外貌特征" />
-    </div>
-    <div class="field">
-      <label>技能</label>
-      <input v-model="form.技能" placeholder="你擅长什么" />
+      <label>角色描述</label>
+      <textarea
+        v-model="form.描述"
+        rows="5"
+        placeholder="写下你的角色：外貌、性格、过去、擅长什么……AI 会据此生成完整人设并开启剧情"
+      ></textarea>
     </div>
 
     <button class="submit" :disabled="!can_submit" @click="submit">
@@ -50,22 +51,21 @@ const store = useDataStore();
 const form = reactive({
   身份: '战士' as '战士' | '普通灵魂',
   姓名: '',
-  外貌: '',
-  技能: '',
+  描述: '',
 });
 
-const can_submit = computed(() => form.姓名.trim() !== '');
+const can_submit = computed(() => form.描述.trim() !== '');
 
 function submit() {
   store.data.主角.身份 = form.身份;
-  store.data.主角.身份属性.姓名 = form.姓名;
-  store.data.主角.身份属性.外貌 = form.外貌 || '未定';
-  store.data.主角.身份属性.技能 = form.技能 || '未定';
+  store.data.主角.身份属性.姓名 = form.姓名 || '未定';
+  store.data.主角.身份属性.描述 = form.描述;
   store.data.世界.当前层级 = form.身份 === '战士' ? '凡间' : '色狱外围';
 
-  const desc = `我选择了身份：${form.身份}。姓名：${form.姓名}。外貌：${form.外貌 || '未定'}。技能：${form.技能 || '未定'}。`;
+  const name = form.姓名 || '未命名';
+  const desc = `我选择了身份「${form.身份}」，姓名「${name}」。以下是我的角色描述，请据此生成完整人设并开启剧情：\n${form.描述}`;
 
-  createChatMessages([{ role: 'user', name: form.姓名, message: desc }]).then(() => {
+  createChatMessages([{ role: 'user', name, message: desc }]).then(() => {
     triggerSlash('/trigger');
   });
 }
@@ -109,7 +109,8 @@ function submit() {
   margin-bottom: 6px;
 }
 
-.field input {
+.field input,
+.field textarea {
   width: 100%;
   padding: 8px 10px;
   background-color: var(--c-surface);
@@ -118,9 +119,11 @@ function submit() {
   color: var(--c-text);
   font-family: var(--font-body);
   outline: none;
+  resize: vertical;
 }
 
-.field input:focus {
+.field input:focus,
+.field textarea:focus {
   border-color: var(--c-primary);
 }
 

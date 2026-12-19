@@ -3,8 +3,7 @@ export const Schema = z.object({
     身份: z.enum(['战士', '普通灵魂']),
     身份属性: z.object({
       姓名: z.string(),
-      外貌: z.string(),
-      技能: z.string(),
+      描述: z.string(),
     }),
     性癖: z.record(z.string().describe('性癖'), z.string()),
     负面状态: z.record(z.string().describe('状态'), z.string()),
